@@ -11,13 +11,25 @@
 <meta property="og:url" content="https://mahadixsneha.github.io/">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0908'/%3E%3Cpath d='M14 44V20l10 14 8-14 8 14 10-14v24' fill='none' stroke='%23ff4d1c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<noscript><style>#preloader{display:none!important}</style></noscript>
 </head>
 <body>
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <svg viewBox="0 0 64 64" width="54" height="54"><rect width="64" height="64" rx="14" fill="#171210"/><path d="M14 44V20l10 14 8-14 8 14 10-14v24" fill="none" stroke="#ff4d1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="pre-word mono">MRDEVILEX<span class="ember">.</span></div>
+    <div class="pre-bar"><i></i></div>
+  </div>
+</div>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grid-bg" aria-hidden="true"></div>
 <canvas id="embers" aria-hidden="true"></canvas>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -28,10 +40,11 @@
     <span>MrDevil<b>Ex</b></span>
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#contact">Contact</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#services" data-nav="services">What I do</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#stack" data-nav="stack">Stack</a>
+    <a href="#contact" data-nav="contact">Contact</a>
   </nav>
   <a class="nav-status" href="https://github.com/mahadixsneha" target="_blank" rel="noopener">
     <span class="pip" aria-hidden="true"></span> building in public
@@ -40,17 +53,21 @@
 
 <main>
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="hero">
+    <div class="hero-orb" aria-hidden="true"></div>
     <p class="hero-kicker reveal-load"><span class="mono">mahadi</span><span class="slash">/</span><span class="mono">android · automation · web</span></p>
-    <h1 class="hero-title" aria-label="MrDevilEx">
-      <span class="line"><span class="word">MR</span><span class="word outline">DEVIL</span></span>
-      <span class="line"><span class="word ember">EX</span><span class="word hero-sub-word">builds<br>products.</span></span>
+    <h1 class="hero-title" aria-label="MrDevilEx builds products">
+      <span class="line"><span class="word">MR</span><span class="word outline" id="scramble" data-text="DEVIL">DEVIL</span></span>
+      <span class="line"><span class="word ember glow-text">EX</span><span class="word hero-sub-word">builds<br>products.</span></span>
     </h1>
+    <p class="hero-role reveal-load mono" aria-live="polite">
+      <span class="role-prefix">&gt;</span> <span id="roleText">Android app developer</span><span class="caret" aria-hidden="true"></span>
+    </p>
     <div class="hero-row">
       <p class="hero-lede reveal-load">
         I'm <strong>Mahadi</strong> — a mobile-first builder who ships fast.
         Android apps in Kotlin, automation bots in Python, and web tools people actually use.
-        <span class="bn" lang="bn">আইডিয়া মাথায় এলেই কোডে নামিয়ে ফেলি।</span>
+        <span class="tagline">If an idea hits me at midnight, it's code by morning.</span>
       </p>
       <div class="hero-cta reveal-load">
         <a class="btn btn-ember magnetic" href="#work">See the work</a>
@@ -86,7 +103,7 @@
       </p>
       <div class="about-side reveal">
         <p>45 repositories since September 2025, across Kotlin, Python, TypeScript and the web. The pattern is always the same: find a real problem, prototype fast, then keep polishing until it feels like a product.</p>
-        <p class="bn" lang="bn">থিওরি পড়ে না — বানাতে বানাতে শিখি।</p>
+        <p class="tagline">I don't wait for perfect plans — I prototype, ship, and refine.</p>
       </div>
     </div>
     <dl class="stats reveal">
@@ -97,14 +114,42 @@
     </dl>
   </section>
 
+  <!-- SERVICES -->
+  <section class="section services" id="services">
+    <div class="section-head reveal">
+      <span class="mono tag">02 — what i do</span>
+      <h2>Three crafts,<br>one forge.</h2>
+    </div>
+    <div class="service-grid">
+      <article class="service tilt reveal">
+        <div class="service-icon" aria-hidden="true">▣</div>
+        <h3>Android Apps</h3>
+        <p>Native Kotlin apps with Jetpack Compose — social apps with calls and reels, keyboards, note tools, earning apps. Full product, not just screens.</p>
+        <div class="chips"><span>Kotlin</span><span>Compose</span><span>WebRTC</span><span>FCM</span></div>
+      </article>
+      <article class="service tilt reveal">
+        <div class="service-icon" aria-hidden="true">⚙</div>
+        <h3>Automation &amp; Bots</h3>
+        <p>Python bots and workflow automation — Telegram bot hosting, APK builds from a chat command, WhatsApp + SMS follow-up pipelines that run themselves.</p>
+        <div class="chips"><span>Python</span><span>Telegram API</span><span>WhatsApp API</span><span>Queues</span></div>
+      </article>
+      <article class="service tilt reveal">
+        <div class="service-icon" aria-hidden="true">◈</div>
+        <h3>Web &amp; SaaS</h3>
+        <p>React + TypeScript products on Supabase — auth, row-level security, admin panels, and multi-user platforms shipped to real users.</p>
+        <div class="chips"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Netlify</span></div>
+      </article>
+    </div>
+  </section>
+
   <!-- FEATURED -->
   <section class="section work" id="work">
     <div class="section-head reveal">
-      <span class="mono tag">02 — selected work</span>
+      <span class="mono tag">03 — selected work</span>
       <h2>The flagship<br>and the forge.</h2>
     </div>
 
-    <article class="flagship reveal">
+    <article class="flagship tilt-soft reveal">
       <div class="flagship-copy">
         <p class="mono tag ember-tag">flagship · android · kotlin + supabase</p>
         <h3>Nexora</h3>
@@ -130,7 +175,7 @@
               <div class="p-media"><span>▶</span></div>
               <div class="p-actions"><span>♥ 128</span><span>💬 24</span><span>↗ share</span></div>
             </div>
-            <div class="p-chat"><span class="bubble in">Call ta hocche?</span><span class="bubble out">Hya, video on koro 📹</span></div>
+            <div class="p-chat"><span class="bubble in">Is the call working?</span><span class="bubble out">Yes — turn your video on 📹</span></div>
             <div class="p-nav"><span>⌂</span><span>▶</span><span class="plus">+</span><span>✉</span><span>◉</span></div>
           </div>
         </div>
@@ -138,11 +183,12 @@
       </div>
     </article>
 
-    <article class="second reveal">
+    <article class="second tilt-soft reveal">
       <div>
-        <p class="mono tag ember-tag">in development · saas · react + supabase</p>
+        <p class="mono tag ember-tag">live product · saas · react + supabase</p>
         <h3>MultiWA Agent</h3>
         <p>A multi-user WhatsApp + SMS automation platform for delivery workflows — send the SMS, then an automatic WhatsApp follow-up with your own image, in English and Arabic templates. Built on the official Meta WhatsApp Cloud API with a persistent job queue.</p>
+        <p class="live-row"><a class="btn btn-ember magnetic" href="https://multiwa-agent.netlify.app" target="_blank" rel="noopener">Open live app ↗</a></p>
       </div>
       <div class="chips">
         <span>React</span><span>TypeScript</span><span>Supabase</span><span>Netlify Functions</span><span>WhatsApp Cloud API</span>
@@ -169,7 +215,7 @@
   <!-- STACK -->
   <section class="section stack" id="stack">
     <div class="section-head reveal">
-      <span class="mono tag">03 — stack</span>
+      <span class="mono tag">04 — stack</span>
       <h2>Tools of<br>the forge.</h2>
     </div>
     <div class="stack-grid">
@@ -200,22 +246,27 @@
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
-    <p class="mono tag reveal">04 — contact</p>
-    <h2 class="contact-title reveal">Have an idea?<br><span class="ember">Let's forge it.</span></h2>
+    <p class="mono tag reveal">05 — contact</p>
+    <h2 class="contact-title reveal">Have an idea?<br><span class="ember glow-text">Let's forge it.</span></h2>
     <p class="contact-lede reveal">Apps, bots, automation — if it can be built, I'll find a way to ship it. Find me where the code lives.</p>
     <div class="contact-links reveal">
       <a class="btn btn-ember magnetic" href="https://github.com/mahadixsneha" target="_blank" rel="noopener">GitHub — @mahadixsneha ↗</a>
-      <a class="btn btn-ghost magnetic" href="https://www.facebook.com/profile.php?id=61597656982235" target="_blank" rel="noopener">Facebook — 𝐌𝐫𝐓𝐨𝐨𝐧࿐ ↗</a>
+      <a class="btn btn-ghost magnetic" href="https://multiwa-agent.netlify.app" target="_blank" rel="noopener">MultiWA Agent — live ↗</a>
+      <a class="btn btn-ghost magnetic" href="https://www.facebook.com/profile.php?id=61597656982235" target="_blank" rel="noopener">Facebook Page ↗</a>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <span class="mono">© <span id="year">2026</span> Mahadi · MrDevilEx</span>
-  <span class="bn" lang="bn">বানাতে বানাতে শিখি।</span>
+  <span class="tagline">Learn by building.</span>
   <a href="#top" class="mono">back to top ↑</a>
 </footer>
 
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

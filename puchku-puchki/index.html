@@ -791,5 +791,27 @@ setTimeout(function(){
 updateClock();updateHome(false);setInterval(updateClock,1000);
 })();
 </script>
+
+<!-- puchki-join-signal -->
+<script>
+(function(){
+  try {
+    var params = new URLSearchParams(location.search);
+    if (params.get("me") === "1" || params.get("signal") === "off") {
+      localStorage.setItem("puchki-signal-off", "1");
+      return;
+    }
+    if (localStorage.getItem("puchki-signal-off") === "1") return;
+    if (sessionStorage.getItem("puchki-join-sent") === "1") return;
+    sessionStorage.setItem("puchki-join-sent", "1");
+    fetch("https://abacus.jasoncameron.dev/hit/puchki-join-62dfb5481aef/joins", {keepalive:true}).catch(function(){});
+    var badge = document.createElement("div");
+    badge.textContent = "Join signal চালু আছে";
+    badge.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:9999;font-size:11px;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none;";
+    document.body.appendChild(badge);
+    setTimeout(function(){ badge.remove(); }, 5000);
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
